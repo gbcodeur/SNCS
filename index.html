@@ -1,4 +1,7 @@
-<!DOCTYPE html>
+import os
+
+# Updated HTML content with visual process flowchart/diagram for the consultation steps
+html_updated = """<!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
@@ -267,14 +270,8 @@
             position: relative;
         }
 
-        .progression-card.invalid {
-            border-top: 4px solid var(--danger);
-        }
-
-        .progression-card.partial {
-            border-top: 4px solid var(--warning);
-        }
-
+        .progression-card.invalid { border-top: 4px solid var(--danger); }
+        .progression-card.partial { border-top: 4px solid var(--warning); }
         .progression-card.true-problem {
             border-top: 4px solid var(--success);
             background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);
@@ -421,14 +418,16 @@
             font-size: 0.95rem;
         }
 
-        .existing-card ul li::before {
-            content: "\f00c";
-            font-family: "Font Awesome 6 Free";
-            font-weight: 900;
-            position: absolute;
-            left: 0;
-            color: var(--primary);
+        .existing-card ul li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            color: var(--slate-600);
+            font-size: 0.95rem;
         }
+
+/* Le bloc .existing-card ul li::before doit être ENTIÈREMENT SUPPRIMÉ */
 
         .limits-box {
             background: var(--slate-50);
@@ -490,56 +489,148 @@
             line-height: 1.6;
         }
 
-        /* Consultation Flow Timeline */
-        .timeline-container {
+        /* NEW INTERACTIVE / CONNECTED PROCESS FLOWCHART SCHEME */
+        .process-flowchart-container {
             background: white;
             border-radius: var(--radius-lg);
-            padding: 3rem 2rem;
+            padding: 3.5rem 2rem;
             border: 1px solid var(--slate-300);
             box-shadow: var(--shadow-sm);
         }
 
-        .timeline-title {
+        .process-header {
             text-align: center;
-            font-size: 1.5rem;
-            font-weight: 700;
+            margin-bottom: 3rem;
+        }
+
+        .process-header h3 {
+            font-size: 1.6rem;
             color: var(--dark);
-            margin-bottom: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
         }
 
-        .timeline-steps {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 1.5rem;
+        .process-header p {
+            color: var(--slate-500);
+            font-size: 0.95rem;
+            margin-top: 0.5rem;
+        }
+
+        .flow-diagram {
+            display: flex;
+            align-items: stretch;
+            justify-content: space-between;
+            gap: 0;
             position: relative;
+            max-width: 1100px;
+            margin: 0 auto;
         }
 
-        .step-card {
+        .flow-step-wrapper {
+            display: flex;
+            align-items: center;
+            flex: 1;
+        }
+
+        .flow-node {
             background: var(--slate-50);
-            padding: 1.5rem;
+            border: 2px solid var(--slate-300);
             border-radius: var(--radius-md);
-            border: 1px solid var(--slate-100);
+            padding: 1.5rem 1rem;
+            text-align: center;
+            flex: 1;
             position: relative;
+            transition: all 0.3s ease;
         }
 
-        .step-number {
-            width: 32px;
-            height: 32px;
+        .flow-node:hover {
+            border-color: var(--primary);
+            background: white;
+            box-shadow: var(--shadow-md);
+            transform: translateY(-4px);
+        }
+
+        .flow-node.final-node {
+            border-color: var(--accent);
+            background: var(--accent-light);
+        }
+
+        .flow-node.final-node:hover {
+            background: white;
+            border-color: var(--accent);
+        }
+
+        .flow-icon-circle {
+            width: 50px;
+            height: 50px;
             border-radius: var(--radius-full);
             background: var(--primary);
             color: white;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: 700;
-            font-size: 0.9rem;
-            margin-bottom: 1rem;
+            font-size: 1.25rem;
+            margin: 0 auto 1rem;
+            box-shadow: var(--shadow-sm);
+            position: relative;
         }
 
-        .step-card p {
+        .flow-step-num {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            width: 20px;
+            height: 20px;
+            border-radius: var(--radius-full);
+            background: var(--dark);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .flow-node h4 {
+            font-size: 0.95rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .flow-node p {
+            font-size: 0.85rem;
+            color: var(--slate-600);
+            line-height: 1.4;
+        }
+
+        .flow-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 0.5rem;
+            color: var(--primary);
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        /* Continuous Loop Link (Step 5 back to Step 1 concept) */
+        .loop-indicator {
+            margin-top: 2.5rem;
+            background: var(--primary-light);
+            border: 1px dashed var(--primary);
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            color: var(--primary-dark);
             font-size: 0.9rem;
-            color: var(--slate-700);
-            font-weight: 500;
+            font-weight: 600;
+            text-align: center;
         }
 
         /* Impact Section */
@@ -566,13 +657,9 @@
             gap: 0.75rem;
         }
 
-        .impact-card h3 i {
-            color: var(--primary);
-        }
+        .impact-card h3 i { color: var(--primary); }
 
-        .impact-card ul {
-            list-style: none;
-        }
+        .impact-card ul { list-style: none; }
 
         .impact-card ul li {
             position: relative;
@@ -618,7 +705,7 @@
             line-height: 1.4;
         }
 
-        /* Scope & Boundaries ( what it is NOT ) */
+        /* Scope & Boundaries */
         .scope-container {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -633,13 +720,8 @@
             box-shadow: var(--shadow-sm);
         }
 
-        .scope-box.negative h3 {
-            color: var(--danger);
-        }
-
-        .scope-box.disclaimer h3 {
-            color: var(--warning);
-        }
+        .scope-box.negative h3 { color: var(--danger); }
+        .scope-box.disclaimer h3 { color: var(--warning); }
 
         .scope-box h3 {
             font-size: 1.3rem;
@@ -649,9 +731,7 @@
             gap: 0.75rem;
         }
 
-        .scope-list {
-            list-style: none;
-        }
+        .scope-list { list-style: none; }
 
         .scope-list li {
             display: flex;
@@ -741,9 +821,7 @@
             margin-bottom: 3rem;
         }
 
-        .footer-brand {
-            max-width: 400px;
-        }
+        .footer-brand { max-width: 400px; }
 
         .footer-brand h3 {
             color: white;
@@ -798,7 +876,7 @@
             transform: translateY(-3px);
         }
 
-        /* Fade-in Animation utility */
+        /* Reveal utility */
         .reveal {
             opacity: 0;
             transform: translateY(20px);
@@ -810,20 +888,27 @@
             transform: translateY(0);
         }
 
-        /* Responsive */
+        /* Responsive Flowchart (Stack vertically on mobile) */
+        @media (max-width: 992px) {
+            .flow-diagram {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .flow-step-wrapper {
+                flex-direction: column;
+                width: 100%;
+            }
+            .flow-arrow {
+                transform: rotate(90deg);
+                padding: 0.5rem 0;
+            }
+        }
+
         @media (max-width: 768px) {
-            nav ul {
-                display: none; /* Simplification mobile */
-            }
-            .hero h1 {
-                font-size: 2.25rem;
-            }
-            .section-header h2 {
-                font-size: 1.75rem;
-            }
-            .scope-container {
-                grid-template-columns: 1fr;
-            }
+            nav ul { display: none; }
+            .hero h1 { font-size: 2.25rem; }
+            .section-header h2 { font-size: 1.75rem; }
+            .scope-container { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -856,9 +941,6 @@
 
     <!-- Hero Section -->
     <section class="hero">
-        <div class="badge-tag">
-            <i class="fa-solid fa-award"></i> Prix du Jeune Inventeur du Faso • Version 1.0
-        </div>
         <h1>Système National de <span>Continuité des Soins</span></h1>
         <p class="subtitle">
             Une infrastructure numérique nationale garantissant un dossier de santé sécurisé, accessible et continu tout au long du parcours de soins au Burkina Faso.
@@ -938,11 +1020,6 @@
                     <h4>Les Urgences</h4>
                     <p>Manquent cruellement d'informations vitales face à un patient inconscient.</p>
                 </div>
-                <div class="stakeholder-card">
-                    <div class="icon-box"><i class="fa-solid fa-landmark"></i></div>
-                    <h4>L'État</h4>
-                    <p>Subit la fragmentation des données qui limite la continuité des soins à l'échelle nationale.</p>
-                </div>
             </div>
         </section>
 
@@ -954,13 +1031,14 @@
             </div>
 
             <div class="existing-grid reveal">
+                <!-- 1. Les Documents Papier -->
                 <div class="existing-card">
                     <h3><i class="fa-solid fa-book-medical" style="color: var(--primary);"></i> 1. Les Documents Papier</h3>
                     <p>Le patient conserve physiquement :</p>
                     <ul>
-                        <li>Carnet de santé, de vaccination et de maternité</li>
-                        <li>Ordonnances et comptes rendus de consultation</li>
-                        <li>Résultats d'analyses et examens radiologiques</li>
+                        <li><i class="fa-solid fa-check" style="color: var(--primary); margin-top: 4px;"></i> Carnet de santé, de vaccination et de maternité</li>
+                        <li><i class="fa-solid fa-check" style="color: var(--primary); margin-top: 4px;"></i> Ordonnances et comptes rendus de consultation</li>
+                        <li><i class="fa-solid fa-check" style="color: var(--primary); margin-top: 4px;"></i> Résultats d'analyses et examens radiologiques</li>
                     </ul>
                     <div class="limits-box">
                         <h4><i class="fa-solid fa-triangle-exclamation"></i> Limite Majeure</h4>
@@ -968,13 +1046,14 @@
                     </div>
                 </div>
 
+                <!-- 2. Systèmes des Établissements -->
                 <div class="existing-card">
                     <h3><i class="fa-solid fa-server" style="color: var(--accent);"></i> 2. Systèmes des Établissements</h3>
                     <p>Logiciels de gestion interne hospitalière :</p>
                     <ul>
-                        <li>Améliorent la gestion interne propre au centre</li>
-                        <li>Centralisent le dossier au niveau local</li>
-                        <li>Fonctionnent très bien en circuit fermé</li>
+                        <li><i class="fa-solid fa-check" style="color: var(--primary); margin-top: 4px;"></i> Améliorent la gestion interne propre au centre</li>
+                        <li><i class="fa-solid fa-check" style="color: var(--primary); margin-top: 4px;"></i> Centralisent le dossier au niveau local</li>
+                        <li><i class="fa-solid fa-check" style="color: var(--primary); margin-top: 4px;"></i> Fonctionnent très bien en circuit fermé</li>
                     </ul>
                     <div class="limits-box">
                         <h4><i class="fa-solid fa-triangle-exclamation"></i> Limite Majeure</h4>
@@ -1015,38 +1094,84 @@
                     <h3>Intégration Progressive</h3>
                     <p>Complète l'écosystème sans remplacer les outils hospitaliers existants. Utilisation directe puis interopérabilité via API pour les structures informatisées.</p>
                 </div>
-
-                <div class="pillar-card" style="grid-column: 1 / -1;">
-                    <span class="pillar-number">Pilier 05</span>
-                    <h3>Déploiement Réaliste & Progressif</h3>
-                    <p>Alimentation à partir de la date de création. Pas de reconstitution rétrospective massive imposée, s'adaptant parfaitement aux réalités du terrain burkinabè.</p>
-                </div>
             </div>
 
-            <!-- Consultation Workflow Timeline -->
-            <div class="timeline-container reveal">
-                <div class="timeline-title"><i class="fa-solid fa-arrows-spin" style="color: var(--primary);"></i> Déroulement d'une Consultation SNCS</div>
-                <div class="timeline-steps">
-                    <div class="step-card">
-                        <div class="step-number">1</div>
-                        <p>Présentation du patient dans un établissement participant.</p>
+            <!-- SCHÉMA FLÉCHÉ INTERACTIF DU PROCESSUS DE CONSULTATION -->
+            <div class="process-flowchart-container reveal">
+                <div class="process-header">
+                    <h3><i class="fa-solid fa-diagram-project" style="color: var(--primary);"></i> Schéma du Processus de Consultation SNCS</h3>
+                    <p>Parcours séquentiel sécurisé et interconnecté de la prise en charge</p>
+                </div>
+
+                <div class="flow-diagram">
+                    <!-- Étape 1 -->
+                    <div class="flow-step-wrapper">
+                        <div class="flow-node">
+                            <div class="flow-icon-circle">
+                                <i class="fa-solid fa-hospital-user"></i>
+                                <span class="flow-step-num">1</span>
+                            </div>
+                            <h4>Présentation</h4>
+                            <p>Le patient se présente dans un établissement participant.</p>
+                        </div>
+                        <div class="flow-arrow"><i class="fa-solid fa-chevron-right"></i></div>
                     </div>
-                    <div class="step-card">
-                        <div class="step-number">2</div>
-                        <p>Identification via la Carte QR ou l'Identité Numérique.</p>
+
+                    <!-- Étape 2 -->
+                    <div class="flow-step-wrapper">
+                        <div class="flow-node">
+                            <div class="flow-icon-circle">
+                                <i class="fa-solid fa-qrcode"></i>
+                                <span class="flow-step-num">2</span>
+                            </div>
+                            <h4>Identification</h4>
+                            <p>Identification via la Carte QR ou l'Identité Numérique.</p>
+                        </div>
+                        <div class="flow-arrow"><i class="fa-solid fa-chevron-right"></i></div>
                     </div>
-                    <div class="step-card">
-                        <div class="step-number">3</div>
-                        <p>Le soignant accède aux informations autorisées.</p>
+
+                    <!-- Étape 3 -->
+                    <div class="flow-step-wrapper">
+                        <div class="flow-node">
+                            <div class="flow-icon-circle">
+                                <i class="fa-solid fa-user-lock"></i>
+                                <span class="flow-step-num">3</span>
+                            </div>
+                            <h4>Accès Sécurisé</h4>
+                            <p>Le soignant accède aux données médicales autorisées.</p>
+                        </div>
+                        <div class="flow-arrow"><i class="fa-solid fa-chevron-right"></i></div>
                     </div>
-                    <div class="step-card">
-                        <div class="step-number">4</div>
-                        <p>Enregistrement des nouvelles données médicales.</p>
+
+                    <!-- Étape 4 -->
+                    <div class="flow-step-wrapper">
+                        <div class="flow-node">
+                            <div class="flow-icon-circle">
+                                <i class="fa-solid fa-file-medical"></i>
+                                <span class="flow-step-num">4</span>
+                            </div>
+                            <h4>Saisie Médicale</h4>
+                            <p>Enregistrement des nouvelles données de consultation.</p>
+                        </div>
+                        <div class="flow-arrow"><i class="fa-solid fa-chevron-right"></i></div>
                     </div>
-                    <div class="step-card">
-                        <div class="step-number">5</div>
-                        <p>Mise à jour immédiate et disponible pour les futures consultations.</p>
+
+                    <!-- Étape 5 -->
+                    <div class="flow-step-wrapper">
+                        <div class="flow-node final-node">
+                            <div class="flow-icon-circle" style="background: var(--accent);">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <span class="flow-step-num">5</span>
+                            </div>
+                            <h4>Mise à Jour</h4>
+                            <p>Accès immédiat garanti pour les futures consultations.</p>
+                        </div>
                     </div>
+                </div>
+
+                <div class="loop-indicator">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                    <span>Boucle de Continuité : Informations immédiatement disponibles pour la prochaine consultation dans n'importe quel autre établissement.</span>
                 </div>
             </div>
         </section>
@@ -1142,27 +1267,6 @@
                         <li><i class="fa-solid fa-triangle-exclamation"></i> Déployer partout au jour 1</li>
                         <li><i class="fa-solid fa-triangle-exclamation"></i> Disposer instantanément de tout l'historique rétrospectif</li>
                     </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECTION 6: EQUIPE -->
-        <section id="equipe" style="border-bottom: none;">
-            <div class="section-header reveal">
-                <h2>06. Porteur du Projet</h2>
-                <p>L'expertise au service de l'innovation en santé au Burkina Faso</p>
-            </div>
-
-            <div class="team-section reveal">
-                <div class="team-card">
-                    <div class="team-avatar">
-                        <i class="fa-solid fa-user-gear"></i>
-                    </div>
-                    <h3>DABONE Rahim Gildas</h3>
-                    <p class="role">Concepteur & Développeur Principal</p>
-                    <p class="bio">
-                        Spécialiste en cybersécurité, architecture système et développement logiciel. Engagé pour le développement d'infrastructures numériques souveraines et sécurisées au Burkina Faso.
-                    </p>
                 </div>
             </div>
         </section>
